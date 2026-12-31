@@ -93,3 +93,34 @@ export const hideProperties = async function (propertiesId) {
     return errorValidation(e)
   }
 }
+
+// Bulk closed dates: every room of every place at once. Dates are 'YYYY-MM-DD'.
+export const getClosedDates = async function () {
+  try {
+    let response = await client.get(`/properties/closed-dates`);
+    if (response.data.statusCode !== 200) { throw response.data.data; }
+    return { data: response.data.data };
+  } catch (e) {
+    return errorValidation(e)
+  }
+}
+
+export const closeDatesForAll = async function (dates) {
+  try {
+    let response = await client.post(`/properties/close-dates`, { dates }, { timeout: LONG_WRITE_TIMEOUT });
+    if (response.data.statusCode !== 200) { throw response.data.data; }
+    return { data: response.data.data };
+  } catch (e) {
+    return errorValidation(e)
+  }
+}
+
+export const reopenDatesForAll = async function (dates) {
+  try {
+    let response = await client.post(`/properties/reopen-dates`, { dates }, { timeout: LONG_WRITE_TIMEOUT });
+    if (response.data.statusCode !== 200) { throw response.data.data; }
+    return { data: response.data.data };
+  } catch (e) {
+    return errorValidation(e)
+  }
+}

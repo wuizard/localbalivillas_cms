@@ -1,0 +1,18 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    {
+      "name": "lbv-api",
+      "runtimeExecutable": "sh",
+      "runtimeArgs": ["-c", "cd ../lbv_backend-main && node server.js"],
+      "port": 5200
+    },
+    {
+      "name": "lbv-cms",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": ["start"],
+      "env": { "BROWSER": "none" },
+      "port": 3000
+    }
+  ]
+}

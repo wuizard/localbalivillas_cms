@@ -1,12 +1,13 @@
 // assets
-import { HomeOutlined, CompassOutlined, GiftOutlined } from '@ant-design/icons';
+import { HomeOutlined, CompassOutlined, GiftOutlined, CalendarOutlined } from '@ant-design/icons';
 import { isSuperAdmin } from 'helper/role';
 
 // icons
 const icons = {
   HomeOutlined,
   CompassOutlined,
-  GiftOutlined
+  GiftOutlined,
+  CalendarOutlined
 };
 
 // ==============================|| MENU ITEMS - CATALOGUE ||============================== //
@@ -33,6 +34,15 @@ if (isSuperAdmin()) {
       type: 'item',
       url: '/places',
       icon: icons.HomeOutlined,
+      breadcrumbs: true
+    },
+    {
+      // every room of every place at once; per-room dates stay on the room form
+      id: 'closed-dates',
+      title: 'Closed Dates',
+      type: 'item',
+      url: '/places/closed-dates',
+      icon: icons.CalendarOutlined,
       breadcrumbs: true
     },
     {

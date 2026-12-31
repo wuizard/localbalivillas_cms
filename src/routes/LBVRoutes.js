@@ -16,6 +16,7 @@ const DashboardDefault = Loadable(lazy(() => import('pages/dashboard')));
 const Places = Loadable(lazy(() => import('pages/_lbv/places/Places')));
 const Drafts = Loadable(lazy(() => import('pages/_lbv/places/Drafts')));
 const AddPlaces = Loadable(lazy(() => import('pages/_lbv/places/AddPlaces')));
+const ClosedDates = Loadable(lazy(() => import('pages/_lbv/places/ClosedDates')));
 const Bookings = Loadable(lazy(() => import('pages/_lbv/booking/Booking')));
 const BookingDetail = Loadable(lazy(() => import('pages/_lbv/booking/BookingDetail')));
 
@@ -56,6 +57,11 @@ let PlaceRoutes = {
       // must be declared before ':id' or it is swallowed by the id route
       path: 'drafts',
       element: <Drafts />
+    },
+    {
+      // before ':id', same as drafts
+      path: 'closed-dates',
+      element: <ClosedDates />
     },
     {
       path: 'add-place',
